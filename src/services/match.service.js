@@ -9,22 +9,22 @@ class MatchService {
   async store(matches = []) {
     const idSet = new Set();
     matches.forEach((match) => {
-      match.idsTeamA.forEach((id) => idSet.add(id));
-      match.idsTeamB.forEach((id) => idSet.add(id));
+      match.teamA.forEach((id) => idSet.add(id));
+      match.teamB.forEach((id) => idSet.add(id));
     });
     const allUsers = await MatchService.userRepository.findManyIds([...idSet]);
     const eloMap = new Map(allUsers.map((user) => [user.id, user.elo]));
 
-    matches.forEach(({ idsTeamA, idsTeamB, whoWin }) => {
-      const eloTeamA = idsTeamA.map((id) => eloMap.get(id));
-      const eloTeamB = idsTeamB.map((id) => eloMap.get(id));
-      const [newEloA, newEloB] = calcElo(eloTeamA, eloTeamB, whoWin);
+    matches.forEach(({ teamA, teamB, whoWin }) => {
+      const eloTeamA = teamA.map((id) => eloMap.get(id));
+      const eloTeamB = teamB.map((id) => eloMap.get(id));
+      const [newEloTeamA, newEloTeamB] = calcElo(eloTeamA, eloTeamB, whoWin);
 
       for (let index = 0; index < eloTeamA.length; index++) {
-        eloMap.set(idsTeamA[index], newEloA[index]);
+        eloMap.set(teamA[index], newEloTeamA[index]);
       }
       for (let index = 0; index < eloTeamB.length; index++) {
-        eloMap.set(idsTeamB[index], newEloB[index]);
+        eloMap.set(teamB[index], newEloTeamB[index]);
       }
     });
 
@@ -32,19 +32,12 @@ class MatchService {
       id,
       elo,
     }));
-    return await MatchService.userRepository.bulkUpdateElo(updates);
-  }
 
-  async resetElo() {
-    const allUsers = await MatchService.userRepository.findAll();
-    const updates = [];
-    allUsers.forEach((element) => {
-      updates.push({
-        id: element.id,
-        elo: element.gender === 1 ? 1000 : 800,
-      });
-    });
-    return await MatchService.userRepository.bulkUpdateElo(updates);
+    const bulkUpdateEloResult =
+      await MatchService.userRepository.bulkUpdateElo(updates);
+    const creatMatchResult = await MatchService.matchRepository.createMany();
+
+    return { bulkUpdateEloResult, creatMatchResult };
   }
 }
 

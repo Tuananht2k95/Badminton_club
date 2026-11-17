@@ -24,16 +24,9 @@ class UserService {
   async getAllName() {
     const allUsers = await UserService.userRepository.findAll();
     const data = new Map(allUsers.map((user) => [user.name, user.id]));
+    const dataReturn = Object.fromEntries(data);
 
-    // allUser.forEach((user) => {
-    //   data.push({
-    //     id: user._id,
-    //     name: user.name,
-    //   });
-    // });
-    console.log(data);
-
-    return allUsers;
+    return dataReturn;
   }
 }
 

@@ -7,7 +7,6 @@ class UserRepository extends BaseRepository {
   }
 
   async bulkUpdateElo(data = []) {
-    //data =[{id, elo}]
     if (!data || data.length === 0) return null;
 
     const operations = data.map((item) => ({

@@ -17,6 +17,10 @@ class BaseRepository {
     });
   }
 
+  createMany(data) {
+    return this.getModel().insertMany(data, { ordered: false });
+  }
+
   findManyIds(ids) {
     return this.getModel().find({
       _id: { $in: ids },

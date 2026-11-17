@@ -12,6 +12,10 @@ const matchSchema = new mongoose.Schema({
   whoWin: {
     type: String,
   },
+  createAt: {
+    type: Number,
+    default: () => Date.now(),
+  },
 });
 
 export const Match = mongoose.model("Match", matchSchema, "match");

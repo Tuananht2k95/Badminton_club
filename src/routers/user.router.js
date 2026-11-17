@@ -9,6 +9,6 @@ userRouter.get("/", (req, res) => {
 });
 userRouter.post("/", userController.store);
 userRouter.post("/resetElo", userController.resetElo);
-userRouter.get("/getAll", userController.getAllName);
+userRouter.get("/getAllName", userController.getAllName);
 
 export default userRouter;
