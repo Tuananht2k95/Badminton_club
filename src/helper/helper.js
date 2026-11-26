@@ -1,3 +1,5 @@
+import crypto from "crypto";
+
 const K = 64;
 
 const getExpectedScore = (eloA, eloB) => 1 / (1 + 10 ** ((eloB - eloA) / 400));
@@ -26,4 +28,12 @@ export const calcElo = (
     splitTeamBonus(eloUserA1, eloUserA2, eloBonusTeamA),
     splitTeamBonus(eloUserB1, eloUserB2, eloBonusTeamB),
   ];
+};
+
+export const signHmac = (string, algorithm = "sha256") => {
+  console.log(typeof process.env.PRIVATE_KEY);
+
+  let hmac = crypto.createHmac(algorithm, process.env.PRIVATE_KEY);
+  let signed = hmac.update(string).digest("hex");
+  return signed;
 };

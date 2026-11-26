@@ -53,6 +53,10 @@ class BaseRepository {
     return this.getModel().findByIdAndDelete(userId);
   }
 
+  reset() {
+    return this.getModel().deleteMany({});
+  }
+
   index(
     conditions,
     pagination = {

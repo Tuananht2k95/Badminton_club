@@ -5,5 +5,6 @@ const matchRouter = express.Router();
 const matchController = new MatchController();
 
 matchRouter.post("/", matchController.store);
+matchRouter.delete("/reset", matchController.reset);
 
 export default matchRouter;
